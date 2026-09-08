@@ -19,6 +19,7 @@ type ResumeAnalysis = z.infer<typeof resumeSchema>;
 export default function AnalyzePage() {
   const [resume, setResume] = useState("");
   const [jd, setJD] = useState("");
+  const jdRef = useRef("");
   const [fileName, setFileName] = useState("");
   const [parseError, setParseError] = useState("");
   const [showResults, setShowResults] = useState(false);
@@ -81,8 +82,8 @@ export default function AnalyzePage() {
     submit({
       structuredResume: parsedResume,
       resumeText: resume.slice(0, 3000),
-      jobDescription: jd,
-      targetType: jd ? "jd" : "general",
+      jobDescription: jdRef.current,
+      targetType: jdRef.current ? "jd" : "general",
     });
   };
   const resetForm = () => {
@@ -281,7 +282,10 @@ export default function AnalyzePage() {
                     </label>
                     <textarea
                       value={jd}
-                      onChange={(e) => setJD(e.target.value)}
+                      onChange={(e) => {
+                        jdRef.current = e.target.value;
+                        setJD(e.target.value);
+                      }}
                       placeholder="Paste the job description here for a targeted analysis. Leave empty for a general review."
                       className="w-full h-44 md:h-52 rounded-xl p-3 text-sm resize-none outline-none leading-relaxed"
                       style={{
