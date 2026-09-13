@@ -83,7 +83,7 @@ export default function Home() {
               }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              Analyze your resume like a senior technical recruiter.
+              See exactly how your resume matches the job.
             </div>
 
             <h1
@@ -104,9 +104,9 @@ export default function Home() {
               className="text-lg leading-relaxed mb-10"
               style={{ color: "var(--slate)", maxWidth: 480 }}
             >
-              Upload your resume and any job description. Get an ATS score,
-              missing keywords, recruiter feedback, and AI-powered improvements
-              in under 30 seconds.
+              JobPilot analyzes your skills, experience, keywords and
+              achievements — then tells you exactly what to improve before you
+              apply.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
@@ -119,7 +119,7 @@ export default function Home() {
                   fontFamily: "Space Grotesk, sans-serif",
                 }}
               >
-                Get My ATS Score →
+                Get My ATS Score → Free
               </Link>
               <a
                 href="#how"
@@ -166,9 +166,8 @@ export default function Home() {
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             ["94%", "of resumes have at least one critical gap"],
-            ["3×", "more interviews after JobPilot optimization"],
+            ["50+ Real Users "],
             ["< 30s", "to get your full analysis"],
-            ["2.5k+", "resumes analyzed this month"],
           ].map(([stat, label]) => (
             <div key={stat}>
               <div
