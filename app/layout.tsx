@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SessionProvider } from "./Providers";
 import Navbar from "@/components/Navbar"; // 1. Import your fixed Navbar
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "JobPilot AI — Resume Intelligence for Smarter Applications",
@@ -27,6 +28,7 @@ export default function RootLayout({
           */}
           <div>{children}</div>
         </SessionProvider>
+        <Analytics />
       </body>
     </html>
   );
